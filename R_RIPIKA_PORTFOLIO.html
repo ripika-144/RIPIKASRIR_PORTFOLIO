@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ripika Sri R — Strategy & Analytics Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #fafaf8;
+    --off-white: #f2f0ea;
+    --paper: #ede9e0;
+    --ink: #1a1814;
+    --ink-light: #4a4640;
+    --ink-muted: #8a857d;
+    --gold: #b8943a;
+    --gold-light: #d4aa55;
+    --gold-pale: #f5edda;
+    --navy: #1c2b4a;
+    --navy-light: #2e4170;
+    --line: rgba(26,24,20,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.25rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-light);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 45%; height: 100%;
+    background: var(--off-white);
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.35rem 0.9rem;
+    margin-bottom: 2rem;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--ink); margin-bottom: 0.5rem;
+  }
+  .hero-name em { font-style: italic; color: var(--gold); }
+  .hero-tagline {
+    font-size: 1rem; color: var(--ink-light);
+    font-weight: 300; line-height: 1.7;
+    margin: 1.5rem 0 2.5rem;
+    max-width: 440px;
+    border-left: 2px solid var(--gold);
+    padding-left: 1.25rem;
+  }
+  .hero-meta {
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .hero-meta-item {
+    font-size: 0.75rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-muted);
+  }
+  .hero-meta-item strong {
+    display: block; font-size: 1rem; letter-spacing: 0;
+    text-transform: none; color: var(--ink); font-weight: 500;
+    margin-top: 0.2rem;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--navy); color: #fff;
+    padding: 0.85rem 2rem; font-size: 0.8rem;
+    font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--ink);
+    padding: 0.85rem 2rem; font-size: 0.8rem;
+    font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    border: 1px solid var(--line);
+    transition: border-color 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+  .hero-image-col { position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-start; }
+  .hero-image-wrap {
+    position: relative;
+    width: 340px; max-width: 90%;
+  }
+  .hero-image-wrap img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    display: block;
+    box-shadow: 24px 24px 0 var(--gold-pale);
+  }
+  .hero-image-caption {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    background: var(--navy); color: #fff;
+    font-size: 0.7rem; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.6rem 1.2rem;
+    font-family: 'DM Mono', monospace;
+  }
+  .hero-stats {
+    position: absolute; top: 2rem; left: -3rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+  }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.68rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-muted);
+    margin-top: 0.3rem;
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300; line-height: 1.1; color: var(--ink);
+    margin-bottom: 3rem;
+  }
+  .section-divider {
+    width: 48px; height: 2px; background: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--ink);
+    color: var(--white);
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 6rem;
+    align-items: start;
+  }
+  #about .section-title { color: var(--white); margin-bottom: 0; }
+  #about .section-label { color: var(--gold-light); }
+  .about-text p {
+    font-size: 1.05rem; line-height: 1.85;
+    color: rgba(250,250,248,0.8);
+    margin-bottom: 1.4rem; font-weight: 300;
+  }
+  .about-text p:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--white);
+    line-height: 1.6; font-style: italic;
+  }
+  .about-credentials {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .cred-item {
+    border-top: 1px solid rgba(250,250,248,0.15);
+    padding-top: 1rem;
+  }
+  .cred-item .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold-light);
+    margin-bottom: 0.4rem;
+  }
+  .cred-item .value {
+    font-size: 0.9rem; color: rgba(250,250,248,0.85);
+    font-weight: 400;
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--off-white); }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem;
+  }
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 2.5rem 2rem;
+    transition: box-shadow 0.3s, transform 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.1); transform: translateY(-4px); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300; color: var(--paper);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .project-domain {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; line-height: 1.2;
+    color: var(--ink); margin-bottom: 1.5rem;
+  }
+  .case-block { margin-bottom: 1.2rem; }
+  .case-block-label {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-muted);
+    margin-bottom: 0.35rem;
+  }
+  .case-block-text {
+    font-size: 0.88rem; line-height: 1.65; color: var(--ink-light);
+  }
+  .impact-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .pill {
+    background: var(--gold-pale);
+    border: 1px solid rgba(184,148,58,0.25);
+    color: var(--gold);
+    font-size: 0.7rem; font-weight: 500;
+    padding: 0.3rem 0.8rem; letter-spacing: 0.05em;
+  }
+
+  /* ─── LEADERSHIP ─── */
+  #leadership {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 6rem; align-items: start;
+  }
+  .leadership-left {}
+  .leadership-item {
+    border-bottom: 1px solid var(--line);
+    padding: 2rem 0;
+    display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start;
+  }
+  .leadership-item:first-of-type { padding-top: 0; }
+  .leadership-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--gold); letter-spacing: 0.06em;
+    padding-top: 0.2rem;
+  }
+  .leadership-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 400; color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .leadership-org {
+    font-size: 0.75rem; color: var(--gold); letter-spacing: 0.06em;
+    text-transform: uppercase; font-family: 'DM Mono', monospace;
+    margin-bottom: 0.75rem;
+  }
+  .leadership-desc {
+    font-size: 0.875rem; line-height: 1.7; color: var(--ink-light);
+  }
+  .leadership-right { display: flex; flex-direction: column; gap: 2rem; }
+  .achievement-image {
+    position: relative;
+  }
+  .achievement-image img {
+    width: 100%; display: block;
+    box-shadow: 12px 12px 0 var(--gold-pale);
+  }
+  .achievement-image .caption {
+    position: absolute; bottom: -1px; left: 0; right: 0;
+    background: rgba(26,24,20,0.82);
+    color: var(--white); font-size: 0.72rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.6rem 1rem;
+    font-family: 'DM Mono', monospace;
+  }
+  .achievement-quote {
+    background: var(--navy); color: var(--white);
+    padding: 2rem; border-left: 3px solid var(--gold);
+  }
+  .achievement-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-style: italic; line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+  .achievement-quote span {
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold-light); font-family: 'DM Mono', monospace;
+  }
+
+  /* ─── SKILLS ─── */
+  #skills { background: var(--off-white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+  .skill-group {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 2rem;
+    transition: box-shadow 0.2s;
+  }
+  .skill-group:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+  .skill-group-icon {
+    font-size: 1.5rem; margin-bottom: 1rem;
+  }
+  .skill-group-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 400; color: var(--ink);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    font-size: 0.75rem; color: var(--ink-light);
+    background: var(--off-white); border: 1px solid var(--line);
+    padding: 0.3rem 0.75rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .skill-tag:hover { background: var(--gold-pale); border-color: var(--gold); color: var(--gold); }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--ink);
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 6rem; align-items: center;
+  }
+  #contact .section-title { color: var(--white); margin-bottom: 0.5rem; }
+  #contact .section-label { color: var(--gold-light); }
+  .contact-sub {
+    font-size: 1rem; color: rgba(250,250,248,0.65);
+    line-height: 1.7; font-weight: 300; margin-top: 1rem;
+    max-width: 400px;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1.25rem;
+    text-decoration: none; color: var(--white);
+    border-bottom: 1px solid rgba(250,250,248,0.1);
+    padding-bottom: 1.5rem;
+    transition: color 0.2s;
+  }
+  .contact-link:last-child { border-bottom: none; padding-bottom: 0; }
+  .contact-link:hover { color: var(--gold-light); }
+  .contact-link-icon {
+    width: 40px; height: 40px; border: 1px solid rgba(250,250,248,0.15);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover .contact-link-icon {
+    border-color: var(--gold); background: rgba(184,148,58,0.1);
+  }
+  .contact-link-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.25rem;
+  }
+  .contact-link-value { font-size: 0.9rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #111;
+    color: rgba(250,250,248,0.4);
+    text-align: center; padding: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.1em;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    #hero::before { display: none; }
+    .hero-image-col { justify-content: flex-start; }
+    .hero-stats { left: auto; right: 0; }
+    #about { grid-template-columns: 1fr; gap: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    #leadership { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; gap: 3rem; }
+    .about-credentials { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Ripika Sri R</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <span class="hero-badge">Industrial Engineering · Anna University</span>
+    <h1 class="hero-name">Ripika <em>Sri</em> R</h1>
+    <p class="hero-tagline">
+      Indiviual passionate ,work with integrity and who translate operational complexity into structured decisions — using data, systems thinking, and process design to drive measurable business outcomes.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">CGPA<strong>8.89 / 10</strong></div>
+      <div class="hero-meta-item">Recognition<strong>Star Winner · NM Hackathon</strong></div>
+      <div class="hero-meta-item">Internship<strong>GUVI–HCL · Tech Intern</strong></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Case Studies</a>
+      <a href="https://www.linkedin.com/in/ripikasrir27305" target="_blank" class="btn-secondary">LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-image-col">
+    <div class="hero-image-wrap">
+      <!-- Replace src below with your actual profile photo path -->
+      <img src="RIPIKA_R_PP.jpeg" alt="Ripika Sri R" onerror="this.style.background='#ede9e0';this.style.height='420px';this.removeAttribute('src')">
+      <div class="hero-image-caption">B.E. Industrial Engineering '27</div>
+      <div class="hero-stats">
+        <div class="hero-stat-num">25+</div>
+        <div class="hero-stat-label">Events Led</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <p class="section-label">About</p>
+    <h2 class="section-title">Built to solve problems. Trained to lead.</h2>
+  </div>
+  <div class="about-text">
+    <p>
+      I am not a student waiting to enter the real world — I have already been operating in it.
+    </p>
+    <p>
+      As a final-year Industrial Engineering student at Anna University (CEG), I sit at the intersection of operations, data, and strategy. My work is rooted in a simple conviction: every inefficiency has a structure, and every structure can be improved with the right framework.
+    </p>
+    <p>
+      From deploying predictive maintenance models that cut CNC tool failures by 30%, to leading 25+ cross-functional events as VP of Leo Club, I have consistently operated at the boundary of technical rigor and organizational leadership. My in-plant training at ZF Commercial Vehicles and tech internship at GUVI–HCL have sharpened my instinct for practical impact over theoretical comfort.
+    </p>
+    <p>
+      I am pursuing roles in consulting, strategy, and analytics where structured thinking creates real competitive advantage.
+    </p>
+    <div class="about-credentials">
+      <div class="cred-item"><p class="label">Current Pursuit</p><p class="value">Honours — Operations & Supply Chain Mgmt</p></div>
+      <div class="cred-item"><p class="label">Industry Exposure</p><p class="value">Automotive Quality (ZF) · EdTech AI (GUVI-HCL)</p></div>
+      <div class="cred-item"><p class="label">Target Roles</p><p class="value">Consulting · Strategy · Analytics</p></div>
+      <div class="cred-item"><p class="label">GitHub</p><p class="value"><a href="https://github.com/ripika-144/DATAWIZZ7" target="_blank" style="color:var(--gold-light)">DATAWIZZ7 Project</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Case Studies</p>
+  <h2 class="section-title">Projects built around real constraints,<br>real stakeholders, real impact.</h2>
+  <div class="projects-grid">
+
+    <!-- P1 -->
+    <div class="project-card">
+      <div class="project-number">01</div>
+      <p class="project-domain">Data Analytics · Predictive Maintenance</p>
+      <h3 class="project-title">CNC Tool Wear Prediction System</h3>
+      <div class="case-block">
+        <p class="case-block-label">Business Problem</p>
+        <p class="case-block-text">Unplanned CNC tool failures disrupting production schedules and inflating maintenance costs — with no early-warning mechanism in place.</p>
+      </div>
+      <div class="case-block">
+        <p class="case-block-label">Approach</p>
+        <p class="case-block-text">Analysed historical machine performance data to identify leading indicators of tool degradation. Built and validated a predictive model using Python (Pandas, NumPy), calibrating on real-world signal patterns.</p>
+      </div>
+      <div class="case-block">
+        <p class="case-block-label">Outcome</p>
+        <p class="case-block-text">Predictive accuracy of 85–90%. Unexpected tool failures reduced by ~30%. Recognised as <strong>Star Performer</strong> at TN Naan Mudhalvan Hackathon 2025.</p>
+      </div>
+      <div class="impact-pills">
+        <span class="pill">85–90% Model Accuracy</span>
+        <span class="pill">−30% Unplanned Failures</span>
+        <span class="pill">Hackathon Star Winner</span>
+      </div>
+    </div>
+
+    <!-- P2 -->
+    <div class="project-card">
+      <div class="project-number">02</div>
+      <p class="project-domain">Engineering Design · ROI Modelling</p>
+      <h3 class="project-title">DEF Adulteration Detection System</h3>
+      <div class="case-block">
+        <p class="case-block-label">Business Problem</p>
+        <p class="case-block-text">Diesel Exhaust Fluid contamination causing equipment damage and compliance failures at Caterpillar — with no inline detection system to intercept adulterated supply.</p>
+      </div>
+      <div class="case-block">
+        <p class="case-block-label">Approach</p>
+        <p class="case-block-text">Designed an automated inline detection system using real-time sensing and microcontroller-based control logic. Conducted full-cycle feasibility analysis with investment, cost-saving, and payback projections.</p>
+      </div>
+      <div class="case-block">
+        <p class="case-block-label">Outcome</p>
+        <p class="case-block-text">Contamination-related losses reduced by 70–80%. ROI exceeded 150% with a payback period under 6 months — a financially compelling business case.</p>
+      </div>
+      <div class="impact-pills">
+        <span class="pill">−70–80% Contamination Losses</span>
+        <span class="pill">ROI &gt;150%</span>
+        <span class="pill">&lt;6 Month Payback</span>
+      </div>
+    </div>
+
+    <!-- P3 -->
+    <div class="project-card">
+      <div class="project-number">03</div>
+      <p class="project-domain">Process Automation · Feasibility Engineering</p>
+      <h3 class="project-title">Hostel Water Infrastructure Optimisation</h3>
+      <div class="case-block">
+        <p class="case-block-label">Business Problem</p>
+        <p class="case-block-text">Chronic water shortages and wastage at CEG hostel infrastructure due to manual valve control — no real-time visibility or automated regulation across the supply chain.</p>
+      </div>
+      <div class="case-block">
+        <p class="case-block-label">Approach</p>
+        <p class="case-block-text">Mapped the full pipeline from borewell to overhead tanks, diagnosed inefficiency hotspots, and proposed a PLC-based automated control system with motorised valves. Built ROI model and phased implementation roadmap.</p>
+      </div>
+      <div class="case-block">
+        <p class="case-block-label">Outcome</p>
+        <p class="case-block-text">Feasibility analysis confirmed a payback period of 1 year. Phased deployment plan initiated, starting with Roja Hostel. Demonstrates end-to-end systems thinking from diagnosis to business case.</p>
+      </div>
+      <div class="impact-pills">
+        <span class="pill">1-Year Payback Period</span>
+        <span class="pill">PLC Automation Design</span>
+        <span class="pill">Full ROI Model</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="leadership-left">
+    <p class="section-label">Leadership & Communication</p>
+    <h2 class="section-title">Operating at scale, not just in theory.</h2>
+
+    <div class="leadership-item">
+      <span class="leadership-num">01</span>
+      <div>
+        <p class="leadership-role">Vice President</p>
+        <p class="leadership-org">Leo Club of CEG · 2026–Present</p>
+        <p class="leadership-desc">Leads the strategic direction of a 100+ member organisation. Directed 25+ events across 3 days of Leo Utsav, coordinating cross-functional teams and raising ₹20,000 for cancer patient welfare. Initiated "No More Mute" — a structured platform enabling participants to challenge institutional stereotypes.</p>
+      </div>
+    </div>
+
+    <div class="leadership-item">
+      <span class="leadership-num">02</span>
+      <div>
+        <p class="leadership-role">Marketing & Media Coordinator</p>
+        <p class="leadership-org">National Service Scheme · CEG · 2023–2026</p>
+        <p class="leadership-desc">Built NSS Unit 3's LinkedIn presence from scratch, amplifying outreach for sustainability and civic engagement initiatives. Led "Greenify" — a campaign promoting eco-friendly Diwali practices under the motto <em>Engineers Move Towards Sustainability</em>.</p>
+      </div>
+    </div>
+
+    <div class="leadership-item">
+      <span class="leadership-num">03</span>
+      <div>
+        <p class="leadership-role">Career Development Wing Coordinator</p>
+        <p class="leadership-org">Society of Industrial Engineering · 2025–2026</p>
+        <p class="leadership-desc">Launched a weekly peer-driven content series on IE concepts, building a culture of structured knowledge-sharing among students and faculty. Supports career guidance sessions connecting peers to industry pathways.</p>
+      </div>
+    </div>
+
+    <div class="leadership-item">
+      <span class="leadership-num">04</span>
+      <div>
+        <p class="leadership-role">Public Communication & Recognition</p>
+        <p class="leadership-org">District · Zonal · Institutional Level</p>
+        <p class="leadership-desc">District-level Speech Winner (2016). Zonal Quiz Runner-Up at national event "Temperance" (2020). Best Poem Awards (2018, 2024) from Maadhavam of CEG. Demonstrates consistent ability to structure ideas and command an audience at competitive levels.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="leadership-right">
+    <!-- Replace these src attributes with HACK_PIC.jpeg and GUVI_HACK.jpeg -->
+    <div class="achievement-image">
+      <img src="HACK_PIC.jpeg" alt="NM Hackathon Star Winner Trophy"
+        onerror="this.style.background='#ede9e0';this.style.height='260px';this.removeAttribute('src')">
+      <div class="caption">NM Hackathon 2025 — Star Winner</div>
+    </div>
+    <div class="achievement-image">
+      <img src="GUVI_HACK.jpeg" alt="GUVI Hackathon Award Letter"
+        onerror="this.style.background='#ede9e0';this.style.height='200px';this.removeAttribute('src')">
+      <div class="caption">GUVI–HCL · Winner Recognition Letter</div>
+    </div>
+    <div class="achievement-quote">
+      <p>"Top query solver among fellow interns — recognised for dedication and consistent delivery."</p>
+      <span>GUVI–HCL · Tech Internship · 2025</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Capabilities</p>
+  <h2 class="section-title">Where technical depth meets<br>business judgement.</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-icon">⚙️</div>
+      <p class="skill-group-title">Operations & Strategy</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Operations Research</span>
+        <span class="skill-tag">Process Optimisation</span>
+        <span class="skill-tag">Lean Six Sigma</span>
+        <span class="skill-tag">Production Planning</span>
+        <span class="skill-tag">Inventory Mgmt (EOQ, JIT)</span>
+        <span class="skill-tag">Feasibility Analysis</span>
+        <span class="skill-tag">Time Study</span>
+        <span class="skill-tag">Root Cause Analysis</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-icon">📊</div>
+      <p class="skill-group-title">Data & Analytics</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Python (Pandas, NumPy)</span>
+        <span class="skill-tag">Predictive Modelling</span>
+        <span class="skill-tag">Minitab</span>
+        <span class="skill-tag">MS Excel (VLOOKUP, Pivot)</span>
+        <span class="skill-tag">Power BI (Exposure)</span>
+        <span class="skill-tag">SPC / SQC</span>
+        <span class="skill-tag">Data-Driven Decision Making</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-icon">🏭</div>
+      <p class="skill-group-title">Industrial & Quality Tools</p>
+      <div class="skill-tags">
+        <span class="skill-tag">IATF Tools</span>
+        <span class="skill-tag">QC Tools</span>
+        <span class="skill-tag">Poka-Yoke</span>
+        <span class="skill-tag">MSA</span>
+        <span class="skill-tag">TPM</span>
+        <span class="skill-tag">ERP (Basics)</span>
+        <span class="skill-tag">Creo (CAD)</span>
+        <span class="skill-tag">PLC Systems</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-icon">🧠</div>
+      <p class="skill-group-title">Structured Thinking</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Problem Structuring</span>
+        <span class="skill-tag">ROI Modelling</span>
+        <span class="skill-tag">Hypothesis-Driven Analysis</span>
+        <span class="skill-tag">Business Case Development</span>
+        <span class="skill-tag">Stakeholder Communication</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-icon">🤝</div>
+      <p class="skill-group-title">Leadership & Communication</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Public Speaking</span>
+        <span class="skill-tag">Integrity</span>
+        <span class="skill-tag">Team Coordination</span>
+        <span class="skill-tag">Campaign Management</span>
+        <span class="skill-tag">Negotiation</span>
+        <span class="skill-tag">Cross-functional Collaboration</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-icon">🌐</div>
+      <p class="skill-group-title">Languages & Extras</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Tamil (Native)</span>
+        <span class="skill-tag">English (Professional)</span>
+        <span class="skill-tag">German (Basic)</span>
+        <span class="skill-tag">GenAI Tools</span>
+        <span class="skill-tag">LinkedIn & Digital Outreach</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div>
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Open to consulting, strategy & analytics opportunities.</h2>
+    <p class="contact-sub">If you are looking for someone who can structure ambiguous problems, work across data and operations, and communicate with clarity — let's talk.</p>
+  </div>
+  <div class="contact-links">
+    <a href="mailto:srirripika@gmail.com" class="contact-link">
+      <div class="contact-link-icon">✉</div>
+      <div>
+        <p class="contact-link-label">Email</p>
+        <p class="contact-link-value">srirripika@gmail.com</p>
+      </div>
+    </a>
+    <a href="tel:+919342958381" class="contact-link">
+      <div class="contact-link-icon">📞</div>
+      <div>
+        <p class="contact-link-label">Phone</p>
+        <p class="contact-link-value">+91 93429 58381</p>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/ripikasrir27305" target="_blank" class="contact-link">
+      <div class="contact-link-icon">in</div>
+      <div>
+        <p class="contact-link-label">LinkedIn</p>
+        <p class="contact-link-value">linkedin.com/in/ripikasrir27305</p>
+      </div>
+    </a>
+    <a href="https://github.com/ripika-144/DATAWIZZ7" target="_blank" class="contact-link">
+      <div class="contact-link-icon">⌥</div>
+      <div>
+        <p class="contact-link-label">GitHub</p>
+        <p class="contact-link-value">github.com/ripika-144/DATAWIZZ7</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  © 2025 Ripika Sri R · Industrial Engineering · Anna University · Chennai
+</footer>
+
+<script>
+  // Subtle scroll-reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.project-card, .skill-group, .leadership-item, .achievement-image').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
